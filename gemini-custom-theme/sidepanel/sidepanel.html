@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi" data-sp-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gemini Custom Theme — Giao diện</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="sp-shell" id="sp-shell">
+    <!-- Header -->
+    <header class="sp-header">
+      <div class="sp-header-row">
+        <h1 class="sp-title">Giao diện</h1>
+        <span class="sp-badge" id="sp-live-badge" title="Mọi thay đổi được áp dụng trực tiếp">Lưu tự động</span>
+      </div>
+    </header>
+
+    <!-- Error / Status Toast inside Extension UI -->
+    <div class="sp-alert" id="sp-alert" role="alert" hidden>
+      <span class="sp-alert-text" id="sp-alert-text"></span>
+      <button type="button" class="sp-alert-close" id="sp-alert-close" aria-label="Đóng thông báo">✕</button>
+    </div>
+
+    <main class="sp-main">
+      <!-- Khu vực A: Hình nền -->
+      <section class="sp-section" aria-labelledby="sec-wallpaper-title">
+        <div class="sp-row-between">
+          <div>
+            <h2 class="sp-subtitle" id="sec-wallpaper-title">Hình ảnh bạn đã tải lên</h2>
+            <p class="sp-caption" id="wp-subtitle">Giao diện hiện tại mà bạn đã cài đặt</p>
+          </div>
+          <button
+            type="button"
+            class="sp-icon-btn"
+            id="btn-upload-icon"
+            title="Tải ảnh nền lên (PNG, JPG, WebP)"
+            aria-label="Tải ảnh nền lên"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </button>
+        </div>
+
+        <input
+          type="file"
+          id="wp-file-input"
+          accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+          hidden
+        >
+
+        <!-- Empty State -->
+        <div class="sp-wp-empty" id="wp-empty-card">
+          <div class="sp-wp-empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="3"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+          </div>
+          <div class="sp-wp-empty-body">
+            <div class="sp-wp-empty-title">Chưa có hình nền</div>
+            <div class="sp-wp-empty-desc">Kéo thả ảnh vào đây hoặc nhấn để chọn (PNG, JPG, WebP)</div>
+          </div>
+          <button type="button" class="sp-btn sp-btn-tonal-sm" id="btn-upload-empty">
+            Tải ảnh lên
+          </button>
+        </div>
+
+        <!-- Active Wallpaper Card -->
+        <div class="sp-wp-preview-card" id="wp-preview-card" hidden>
+          <div class="sp-wp-thumb-wrap">
+            <img id="wp-thumb-img" class="sp-wp-thumb" alt="Xem trước hình nền đã tải lên">
+          </div>
+          <div class="sp-wp-info">
+            <div class="sp-wp-name" id="wp-file-name">wallpaper.webp</div>
+            <div class="sp-wp-meta" id="wp-file-meta">1920×1080 • 420 KB</div>
+            <div class="sp-wp-actions">
+              <button type="button" class="sp-btn sp-btn-outline-sm" id="btn-change-wp">Thay đổi ảnh</button>
+              <button type="button" class="sp-btn sp-btn-danger-sm" id="btn-delete-wp">Xóa ảnh</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Khu vực B: Nút lớn Thay đổi chủ đề -->
+        <button type="button" class="sp-theme-cta" id="btn-open-themes">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="3"/>
+            <circle cx="8.5" cy="9.5" r="1.4"/>
+            <path d="M21 16l-5-4.5L7 20"/>
+          </svg>
+          <span>Thay đổi chủ đề</span>
+        </button>
+      </section>
+
+      <!-- Khu vực C: Light / Dark / System Segmented Control -->
+      <section class="sp-section" aria-label="Chế độ sáng tối">
+        <div class="sp-segmented" role="radiogroup" aria-label="Chọn chế độ giao diện">
+          <button type="button" class="sp-seg-btn" data-mode="light" role="radio" aria-checked="false">
+            <span class="sp-seg-icon sp-seg-icon-check" aria-hidden="true">✓</span>
+            <span class="sp-seg-icon sp-seg-icon-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              </svg>
+            </span>
+            <span>Sáng</span>
+          </button>
+
+          <button type="button" class="sp-seg-btn" data-mode="dark" role="radio" aria-checked="false">
+            <span class="sp-seg-icon sp-seg-icon-check" aria-hidden="true">✓</span>
+            <span class="sp-seg-icon sp-seg-icon-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+            </span>
+            <span>Tối</span>
+          </button>
+
+          <button type="button" class="sp-seg-btn" data-mode="system" role="radio" aria-checked="true">
+            <span class="sp-seg-icon sp-seg-icon-check" aria-hidden="true">✓</span>
+            <span class="sp-seg-icon sp-seg-icon-glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="13" rx="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </span>
+            <span>Thiết bị</span>
+          </button>
+        </div>
+        <p class="sp-mode-status" id="sp-mode-status">Đang chọn: Thiết bị</p>
+      </section>
+
+      <!-- Khu vực D & E: Bảng màu 4 cột + Custom Color -->
+      <section class="sp-section" aria-label="Bảng màu chủ đạo">
+        <div class="sp-palette-grid" id="sp-palette-grid" role="listbox" aria-label="Chọn bảng màu"></div>
+
+        <!-- Custom Color Drawer -->
+        <div class="sp-custom-card" id="sp-custom-card" hidden>
+          <div class="sp-row-between">
+            <span class="sp-field-label">Custom Color — Màu tự chọn</span>
+            <span class="sp-chip-mini" id="custom-color-preview-hex">#1A73E8</span>
+          </div>
+          <div class="sp-custom-controls">
+            <label class="sp-color-picker-wrap" title="Chọn màu trực quan">
+              <input type="color" id="custom-color-picker" value="#1a73e8" aria-label="Chọn màu tùy chỉnh">
+              <span class="sp-color-picker-label">Bảng chọn</span>
+            </label>
+            <div class="sp-hex-wrap">
+              <label for="custom-hex-input" class="sp-mini-label">HEX</label>
+              <input type="text" id="custom-hex-input" class="sp-text-input" value="#1a73e8" maxlength="7" spellcheck="false" autocomplete="off">
+            </div>
+          </div>
+          <div class="sp-rgb-row">
+            <div class="sp-rgb-field">
+              <label for="custom-r-input" class="sp-mini-label">R</label>
+              <input type="number" id="custom-r-input" class="sp-num-input" min="0" max="255" value="26">
+            </div>
+            <div class="sp-rgb-field">
+              <label for="custom-g-input" class="sp-mini-label">G</label>
+              <input type="number" id="custom-g-input" class="sp-num-input" min="0" max="255" value="115">
+            </div>
+            <div class="sp-rgb-field">
+              <label for="custom-b-input" class="sp-mini-label">B</label>
+              <input type="number" id="custom-b-input" class="sp-num-input" min="0" max="255" value="232">
+            </div>
+          </div>
+          <div class="sp-derived-strip" aria-label="Xem trước màu phụ tự động">
+            <span class="sp-derived-chip" id="chip-primary">Chính</span>
+            <span class="sp-derived-chip" id="chip-secondary">Phụ</span>
+            <span class="sp-derived-chip" id="chip-surface">Nền</span>
+            <span class="sp-derived-chip" id="chip-border">Viền</span>
+          </div>
+        </div>
+      </section>
+
+      <hr class="sp-divider">
+
+      <!-- Khu vực F: Áp dụng theo màu sắc của thiết bị -->
+      <section class="sp-section" aria-label="Màu sắc thiết bị">
+        <div class="sp-switch-row">
+          <label for="toggle-system-color" class="sp-switch-label">Áp dụng theo màu sắc của thiết bị</label>
+          <button
+            type="button"
+            role="switch"
+            aria-checked="false"
+            id="toggle-system-color"
+            class="sp-switch"
+          >
+            <span class="sp-switch-thumb"></span>
+          </button>
+        </div>
+        <p class="sp-hint" id="system-color-hint" hidden></p>
+      </section>
+
+      <hr class="sp-divider">
+
+      <!-- Khu vực G: Tùy chỉnh hình nền (Wallpaper Engine) -->
+      <section class="sp-section" aria-labelledby="sec-wp-engine-title">
+        <div class="sp-row-between sp-mb-8">
+          <h2 class="sp-section-heading" id="sec-wp-engine-title">Tùy chỉnh hình nền</h2>
+          <button type="button" class="sp-link-btn" id="btn-reset-wp">Đặt lại hình nền</button>
+        </div>
+
+        <div class="sp-switch-row sp-mb-10">
+          <label for="toggle-wp-enabled" class="sp-switch-label">Hiển thị hình nền trên Gemini</label>
+          <button
+            type="button"
+            role="switch"
+            aria-checked="false"
+            id="toggle-wp-enabled"
+            class="sp-switch"
+          >
+            <span class="sp-switch-thumb"></span>
+          </button>
+        </div>
+
+        <div class="sp-slider-group">
+          <div class="sp-slider-header">
+            <label for="slider-wp-opacity" class="sp-field-label">Độ rõ hình nền (Opacity)</label>
+            <span class="sp-slider-value" id="val-wp-opacity">85%</span>
+          </div>
+          <input type="range" id="slider-wp-opacity" class="sp-range" min="0" max="100" step="1" value="85">
+        </div>
+
+        <div class="sp-slider-group">
+          <div class="sp-slider-header">
+            <label for="slider-wp-blur" class="sp-field-label">Làm mờ (Blur)</label>
+            <span class="sp-slider-value" id="val-wp-blur">0 px</span>
+          </div>
+          <input type="range" id="slider-wp-blur" class="sp-range" min="0" max="30" step="1" value="0">
+        </div>
+
+        <div class="sp-slider-group">
+          <div class="sp-slider-header">
+            <label for="slider-wp-brightness" class="sp-field-label">Độ sáng (Brightness)</label>
+            <span class="sp-slider-value" id="val-wp-brightness">100%</span>
+          </div>
+          <input type="range" id="slider-wp-brightness" class="sp-range" min="25" max="150" step="1" value="100">
+        </div>
+
+        <div class="sp-wp-layout-grid">
+          <div>
+            <div class="sp-field-label sp-mb-6">Vị trí ảnh</div>
+            <div class="sp-pos-grid" id="wp-pos-grid" role="radiogroup" aria-label="Vị trí hình nền"></div>
+            <div class="sp-caption sp-mt-4" id="wp-pos-label">Chính giữa</div>
+          </div>
+          <div>
+            <div class="sp-field-label sp-mb-6">Kích thước ảnh</div>
+            <div class="sp-size-list" id="wp-size-list" role="radiogroup" aria-label="Kích thước hình nền"></div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="sp-divider">
+
+      <!-- Khu vực H: Giao diện trong suốt & Kính mờ -->
+      <section class="sp-section" aria-labelledby="sec-glass-title">
+        <div class="sp-row-between sp-mb-8">
+          <div>
+            <h2 class="sp-section-heading" id="sec-glass-title">Giao diện trong suốt &amp; Kính mờ</h2>
+            <p class="sp-caption">Tùy chỉnh độ xuyên thấu từng vùng giao diện Gemini</p>
+          </div>
+          <button type="button" class="sp-link-btn" id="btn-reset-ui-appearance">Đặt lại UI</button>
+        </div>
+
+        <div class="sp-slider-group">
+          <div class="sp-slider-header">
+            <label for="slider-conv-transparency" class="sp-field-label">Độ trong suốt hội thoại</label>
+            <span class="sp-slider-value" id="val-conv-transparency">100%</span>
+          </div>
+          <input type="range" id="slider-conv-transparency" class="sp-range" min="0" max="100" step="1" value="100">
+        </div>
+
+        <div class="sp-slider-group">
+          <div class="sp-slider-header">
+            <label for="slider-sidebar-transparency" class="sp-field-label">Độ trong suốt thanh bên (Sidebar)</label>
+            <span class="sp-slider-value" id="val-sidebar-transparency">58%</span>
+          </div>
+          <input type="range" id="slider-sidebar-transparency" class="sp-range" min="0" max="100" step="1" value="58">
+        </div>
+
+        <div class="sp-slider-group">
+          <div class="sp-slider-header">
+            <label for="slider-prompt-transparency" class="sp-field-label">Độ trong suốt khung nhập (Prompt)</label>
+            <span class="sp-slider-value" id="val-prompt-transparency">48%</span>
+          </div>
+          <input type="range" id="slider-prompt-transparency" class="sp-range" min="0" max="100" step="1" value="48">
+        </div>
+
+        <div class="sp-switch-row sp-mt-4">
+          <div>
+            <label for="toggle-glass" class="sp-switch-label">Hiệu ứng kính mờ (Glass Blur)</label>
+            <p class="sp-caption">Làm mờ nhẹ khung nhập, thanh bên và menu nổi</p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked="true"
+            id="toggle-glass"
+            class="sp-switch"
+          >
+            <span class="sp-switch-thumb"></span>
+          </button>
+        </div>
+
+        <div class="sp-slider-group" id="glass-slider-group">
+          <div class="sp-slider-header">
+            <label for="slider-glass-blur" class="sp-field-label">Độ mờ kính (Glass Blur)</label>
+            <span class="sp-slider-value" id="val-glass-blur">10 px</span>
+          </div>
+          <input type="range" id="slider-glass-blur" class="sp-range" min="0" max="24" step="1" value="10">
+        </div>
+
+        <div class="sp-switch-row sp-mt-4">
+          <div>
+            <label for="toggle-text-contrast" class="sp-switch-label">Tăng cường độ rõ chữ</label>
+            <p class="sp-caption">Thêm bóng chữ nhẹ &amp; lớp chuyển sắc dịu giúp chữ nổi trên ảnh nền</p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked="true"
+            id="toggle-text-contrast"
+            class="sp-switch"
+          >
+            <span class="sp-switch-thumb"></span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="sp-footer">
+      <button type="button" class="sp-btn sp-btn-outline-sm" id="btn-reset-all">Khôi phục mặc định</button>
+      <a class="sp-link-btn" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Mở Gemini ↗</a>
+    </footer>
+    <p class="sp-privacy-note">100% xử lý nội bộ trên máy bạn • Không thu thập dữ liệu</p>
+  </div>
+
+  <!-- Dialog: Thay đổi chủ đề nhanh -->
+  <div class="sp-modal-backdrop" id="theme-modal-backdrop" hidden>
+    <div class="sp-modal" role="dialog" aria-modal="true" aria-labelledby="theme-modal-title">
+      <div class="sp-modal-header">
+        <h3 class="sp-modal-title" id="theme-modal-title">Thay đổi chủ đề nhanh</h3>
+        <button type="button" class="sp-icon-btn" id="btn-close-themes" aria-label="Đóng hộp thoại">✕</button>
+      </div>
+      <p class="sp-caption sp-mb-10">Chọn nhanh bộ phối màu hoàn chỉnh hoặc tải ảnh nền từ máy tính.</p>
+      <div class="sp-quick-theme-list" id="quick-theme-list"></div>
+      <div class="sp-modal-footer">
+        <button type="button" class="sp-btn sp-btn-tonal-sm" id="btn-modal-upload-wp">Tải ảnh nền từ máy...</button>
+        <button type="button" class="sp-btn sp-btn-outline-sm" id="btn-modal-done">Xong</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/palettes.js"></script>
+  <script src="../storage/settings-storage.js"></script>
+  <script src="../storage/wallpaper-storage.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

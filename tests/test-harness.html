@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Gemini Custom Theme — Transparent Anime Glass Test Harness</title>
+  <link rel="stylesheet" href="../gemini-custom-theme/styles/wallpaper.css">
+  <link rel="stylesheet" href="../gemini-custom-theme/styles/themes.css">
+  <link rel="stylesheet" href="../gemini-custom-theme/styles/glass.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100vh; font-family: "Segoe UI", sans-serif; overflow: hidden; }
+    chat-app { display: flex; width: 100%; height: 100vh; background: #ffffff; }
+    bard-sidenav { width: 220px; height: 100%; display: block; padding: 14px; background: #e9eef6; flex-shrink: 0; }
+    side-navigation-v2 { display: block; background: #e9eef6; }
+    .sidenav-with-history-container { padding: 4px; background: #e9eef6; display: flex; flex-direction: column; gap: 6px; }
+    .conversation { padding: 8px 10px; border-radius: 10px; font-size: 13px; cursor: pointer; }
+    main { flex: 1; min-width: 0; display: flex; flex-direction: column; height: 100%; background: #ffffff; position: relative; }
+    chat-window { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 18px 28px 0; overflow: hidden; background: #ffffff; }
+    infinite-scroller { flex: 1; overflow-y: auto; padding-bottom: 24px; }
+    .deep-opaque-shell { background: #ffffff; padding: 4px; }
+    conversation-container { display: flex; flex-direction: column; gap: 12px; max-width: 760px; margin: 0 auto; background: #ffffff; }
+    user-query { display: flex; justify-content: flex-end; }
+    user-query .query-content { background: #ffffff; border: 1px solid #d0d7de; padding: 4px; }
+    user-query .user-query-bubble-with-background { padding: 10px 16px; border-radius: 18px; background: #e8f0fe; font-size: 14px; }
+    model-response { display: block; background: #ffffff; }
+    model-response .presented-response-container { background: #ffffff; }
+    model-response .response-container { background: #ffffff; padding: 8px 0; }
+    message-content p { margin: 0 0 10px; line-height: 1.55; font-size: 14.5px; }
+    code-block { display: block; margin: 10px 0; }
+    .code-block { border-radius: 12px; overflow: hidden; background: #1e1f20; }
+    .code-block-decoration { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; background: #1e1f20; color: #e2e8f0; font-size: 12px; }
+    .code-block pre { margin: 0; padding: 12px 14px; background: #2b2d30; color: #f8fafc; font-family: Consolas, monospace; font-size: 13px; }
+    .table-container { margin: 10px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 7px 10px; text-align: left; }
+    input-container { display: block; position: relative; padding: 0 28px 14px; background: #ffffff; }
+    .input-gradient { height: 14px; background: linear-gradient(transparent, #ffffff); }
+    input-area-v2 { display: block; max-width: 760px; margin: 0 auto; background: #ffffff; border: 2px solid #93c5fd; }
+    .input-area-container { background: #ffffff; border: 1px solid #cbd5e1; padding: 2px; }
+    .text-input-field { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 26px; background: #f8fafc; border: 1px solid #cbd5e1; }
+    rich-textarea { flex: 1; min-height: 24px; outline: none; font-size: 14px; }
+    button.send-button { width: 38px; height: 38px; border-radius: 50%; border: none; cursor: pointer; flex-shrink: 0; font-weight: 600; }
+    .btn-ghost { border: none; background: transparent; color: inherit; cursor: pointer; padding: 4px 8px; border-radius: 8px; font-size: 13px; }
+    hallucination-disclaimer { display: block; text-align: center; font-size: 11.5px; margin-top: 6px; opacity: 0.85; }
+    .cdk-overlay-container { position: fixed; top: 82px; left: 236px; z-index: 1000; }
+    .cdk-overlay-pane .mat-mdc-menu-panel { padding: 8px 10px; border-radius: 12px; background: #ffffff; min-width: 170px; }
+    .mat-mdc-menu-content { background: #ffffff; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+    #test-results-json { position: fixed; bottom: 0; left: 0; font-size: 11px; max-height: 110px; overflow: auto; background: #111; color: #0f0; padding: 6px; z-index: 9999; pointer-events: none; }
+    body.is-visual-mode #test-results-json { display: none !important; }
+  </style>
+</head>
+<body>
+  <chat-app>
+    <bard-sidenav>
+      <side-navigation-v2>
+        <div class="sidenav-with-history-container">
+          <div class="conversation">Cuộc trò chuyện mới</div>
+          <div class="conversation selected" aria-selected="true">Tin Học ứng dụng - STATA</div>
+          <div class="conversation">Hướng dẫn sử dụng Obsidian</div>
+        </div>
+      </side-navigation-v2>
+    </bard-sidenav>
+    <main>
+      <chat-window>
+        <infinite-scroller>
+          <div class="deep-opaque-shell" id="deep-shell">
+            <conversation-container>
+              <user-query>
+                <div class="query-content">
+                  <div class="user-query-bubble-with-background">lệnh stata tạo biến mới</div>
+                </div>
+              </user-query>
+              <model-response>
+                <div class="presented-response-container">
+                  <div class="response-container">
+                    <message-content>
+                      <div class="markdown">
+                        <p>Trong Stata, có 3 lệnh chính để tạo biến mới, phổ biến nhất là <code>generate</code> (viết tắt <code>gen</code>).</p>
+                        <code-block>
+                          <div class="code-block">
+                            <div class="code-block-decoration">
+                              <span>Stata</span>
+                              <button type="button" class="btn-ghost" id="mock-copy">Copy</button>
+                            </div>
+                            <pre><code>gen bmi = cannang / (chieucao/100)^2</code></pre>
+                          </div>
+                        </code-block>
+                        <div class="table-container">
+                          <table>
+                            <thead><tr><th>Lệnh</th><th>Chức năng</th></tr></thead>
+                            <tbody><tr><td><code>gen</code></td><td>Tạo biến mới từ biểu thức</td></tr></tbody>
+                          </table>
+                        </div>
+                        <img id="mock-inline-img" alt="Preview" width="48" height="24">
+                      </div>
+                    </message-content>
+                  </div>
+                </div>
+              </model-response>
+            </conversation-container>
+          </div>
+          <div style="height: 700px;" id="scroll-filler"></div>
+        </infinite-scroller>
+      </chat-window>
+      <input-container>
+        <div class="input-gradient"></div>
+        <input-area-v2>
+          <div class="input-area-container">
+            <div class="text-input-field">
+              <button type="button" class="btn-ghost" id="mock-attach">+</button>
+              <rich-textarea contenteditable="true" id="mock-prompt">Hỏi Gemini</rich-textarea>
+              <button type="button" class="btn-ghost" id="mock-model-dropdown">Pro ▾</button>
+              <button type="button" class="send-button" id="mock-send">↑</button>
+            </div>
+          </div>
+        </input-area-v2>
+        <hallucination-disclaimer>Gemini là một AI và có thể mắc sai sót.</hallucination-disclaimer>
+      </input-container>
+    </main>
+  </chat-app>
+
+  <div class="cdk-overlay-container">
+    <div class="cdk-overlay-pane">
+      <div class="mat-mdc-menu-panel" role="menu">
+        <div class="mat-mdc-menu-content">
+          <div>Tuỳ chỉnh</div>
+          <div>Video</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <pre id="test-results-json">RUNNING</pre>
+
+  <script>
+    (function () {
+      const store = {};
+      const listeners = [];
+      window.chrome = {
+        storage: {
+          local: {
+            async get(key) { return { [key]: store[key] }; },
+            async set(obj) {
+              for (const [k, v] of Object.entries(obj)) {
+                const oldVal = store[k];
+                store[k] = JSON.parse(JSON.stringify(v));
+                listeners.forEach((fn) => fn({ [k]: { oldValue: oldVal, newValue: store[k] } }, 'local'));
+              }
+            }
+          },
+          onChanged: {
+            addListener(fn) { listeners.push(fn); },
+            removeListener(fn) {
+              const i = listeners.indexOf(fn);
+              if (i >= 0) listeners.splice(i, 1);
+            }
+          }
+        },
+        runtime: {
+          sendMessage: async () => ({ ok: true }),
+          connect: () => ({ onMessage: { addListener() {} }, onDisconnect: { addListener() {} } })
+        }
+      };
+
+      if (location.protocol === 'file:') {
+        const dbs = Object.create(null);
+        function makeReq(executor) {
+          const req = { result: null, error: null, onupgradeneeded: null, onsuccess: null, onerror: null };
+          setTimeout(() => executor(req), 0);
+          return req;
+        }
+        Object.defineProperty(window, 'indexedDB', {
+          configurable: true,
+          value: {
+            open(name) {
+              return makeReq((req) => {
+                let isNew = false;
+                if (!dbs[name]) {
+                  dbs[name] = Object.create(null);
+                  isNew = true;
+                }
+                const stores = dbs[name];
+                const db = {
+                  objectStoreNames: {
+                    contains(storeName) { return Object.prototype.hasOwnProperty.call(stores, storeName); }
+                  },
+                  createObjectStore(storeName) {
+                    if (!stores[storeName]) stores[storeName] = new Map();
+                    return {};
+                  },
+                  transaction(storeName) {
+                    const tx = { oncomplete: null, onerror: null };
+                    const map = stores[storeName] || (stores[storeName] = new Map());
+                    tx.objectStore = () => ({
+                      put(record) {
+                        return makeReq((r) => {
+                          map.set(record.id, record);
+                          r.result = record.id;
+                          if (r.onsuccess) r.onsuccess({ target: r });
+                          if (tx.oncomplete) setTimeout(tx.oncomplete, 0);
+                        });
+                      },
+                      get(key) {
+                        return makeReq((r) => {
+                          r.result = map.get(key);
+                          if (r.onsuccess) r.onsuccess({ target: r });
+                          if (tx.oncomplete) setTimeout(tx.oncomplete, 0);
+                        });
+                      },
+                      delete(key) {
+                        return makeReq((r) => {
+                          map.delete(key);
+                          r.result = undefined;
+                          if (r.onsuccess) r.onsuccess({ target: r });
+                          if (tx.oncomplete) setTimeout(tx.oncomplete, 0);
+                        });
+                      }
+                    });
+                    return tx;
+                  },
+                  close() {}
+                };
+                req.result = db;
+                if (isNew && typeof req.onupgradeneeded === 'function') req.onupgradeneeded({ target: req });
+                if (typeof req.onsuccess === 'function') req.onsuccess({ target: req });
+              });
+            }
+          }
+        });
+      }
+    })();
+  </script>
+
+  <script src="../gemini-custom-theme/shared/constants.js"></script>
+  <script src="../gemini-custom-theme/shared/palettes.js"></script>
+  <script src="../gemini-custom-theme/storage/settings-storage.js"></script>
+  <script src="../gemini-custom-theme/storage/wallpaper-storage.js"></script>
+  <script src="../gemini-custom-theme/content/theme-engine.js"></script>
+  <script src="../gemini-custom-theme/content/wallpaper.js"></script>
+  <script src="../gemini-custom-theme/content/dom-observer.js"></script>
+
+  <script>
+    (async function runAllTests() {
+      const results = [];
+      const pageErrors = [];
+      window.addEventListener('error', (e) => pageErrors.push(e.message));
+      window.addEventListener('unhandledrejection', (e) => pageErrors.push(String(e.reason)));
+
+      function assert(cond, msg) {
+        if (!cond) throw new Error(msg);
+      }
+
+      function parseRgba(colorStr) {
+        if (!colorStr || colorStr === 'transparent') return { r: 0, g: 0, b: 0, a: 0 };
+        const m = /^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)$/i.exec(colorStr);
+        if (!m) return null;
+        return {
+          r: Number(m[1]),
+          g: Number(m[2]),
+          b: Number(m[3]),
+          a: m[4] === undefined ? 1 : Number(m[4])
+        };
+      }
+
+      async function createTestWallpaperBase64(width, height, colorA, colorB) {
+        const c = document.createElement('canvas');
+        c.width = width;
+        c.height = height;
+        const ctx = c.getContext('2d');
+        const g = ctx.createLinearGradient(0, 0, width, height);
+        g.addColorStop(0, colorA);
+        g.addColorStop(0.55, '#60a5fa');
+        g.addColorStop(1, colorB);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, width, height);
+        // Subtle anime-inspired geometric light shapes to test multi-tone readability
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+        ctx.beginPath();
+        ctx.arc(width * 0.62, height * 0.36, Math.min(width, height) * 0.22, 0, Math.PI * 2);
+        ctx.fill();
+        const dataUrl = c.toDataURL('image/png');
+        return dataUrl.slice(dataUrl.indexOf(',') + 1);
+      }
+
+      async function testCase(name, fn) {
+        document.getElementById('test-results-json').textContent = 'RUNNING: ' + name + ' | done=' + results.length;
+        try {
+          await fn();
+          results.push({ name, passed: true });
+        } catch (err) {
+          results.push({ name, passed: false, error: err && err.message ? err.message : String(err) });
+        }
+      }
+
+      const GCT = globalThis.GCT;
+
+      // Visual snapshot mode (?visual=light or ?visual=dark)
+      const params = new URLSearchParams(location.search);
+      const visualMode = params.get('visual');
+      if (visualMode === 'light' || visualMode === 'dark') {
+        document.body.classList.add('is-visual-mode');
+        const b64 = await createTestWallpaperBase64(1280, 720, '#1e293b', '#ec4899');
+        const imgCanvas = document.createElement('canvas');
+        imgCanvas.width = 48;
+        imgCanvas.height = 24;
+        imgCanvas.getContext('2d').fillStyle = '#38bdf8';
+        imgCanvas.getContext('2d').fillRect(0, 0, 48, 24);
+        document.getElementById('mock-inline-img').src = imgCanvas.toDataURL('image/png');
+
+        const visualSettings = GCT.settingsStorage.sanitizeSettings({
+          mode: visualMode,
+          paletteId: visualMode === 'dark' ? 'violet' : 'blue',
+          wallpaperEnabled: true,
+          wallpaperMeta: { name: 'anime-bg.png', type: 'image/png', size: 12000, width: 1280, height: 720 },
+          wallpaperRevision: 1,
+          wallpaperOpacity: 92,
+          wallpaperBrightness: visualMode === 'dark' ? 88 : 102
+        });
+        GCT.themeEngine.applyTheme(visualSettings);
+        await GCT.wallpaperEngine.setWallpaperFromBase64(b64, 'image/png', 1);
+        GCT.wallpaperEngine.applyWallpaperSettings(visualSettings);
+        GCT.domObserver.start();
+        await new Promise((r) => setTimeout(r, 60));
+        return;
+      }
+
+      try {
+        await testCase('1. Schema v2 defaults, v1->v2 migration & resetUiAppearance', async () => {
+          const init = await GCT.settingsStorage.ensureInitialized();
+          assert(init.version === 2, 'Expected version 2');
+          assert(init.conversationTransparency === 100, 'Expected default conversationTransparency 100');
+          assert(init.sidebarTransparency === 58, 'Expected default sidebarTransparency 58');
+          assert(init.promptTransparency === 48, 'Expected default promptTransparency 48');
+          assert(init.glassEnabled === true, 'Expected glassEnabled true by default');
+          assert(init.glassBlur === 10, 'Expected glassBlur 10px');
+          assert(init.textContrastEnabled === true, 'Expected textContrastEnabled true');
+
+          // Upgrade from v1 preserves wallpaper + palette + mode while activating Anime Glass defaults
+          const v1 = {
+            version: 1,
+            mode: 'dark',
+            paletteId: 'violet',
+            wallpaperEnabled: true,
+            wallpaperOpacity: 90,
+            wallpaperMeta: { name: 'anime.webp', type: 'image/webp', size: 50000, width: 1920, height: 1080 },
+            glassEnabled: false,
+            glassTransparency: 45
+          };
+          const migrated = GCT.settingsStorage.sanitizeSettings(v1);
+          assert(migrated.version === 2, 'Should migrate to v2');
+          assert(migrated.mode === 'dark', 'Should preserve mode');
+          assert(migrated.paletteId === 'violet', 'Should preserve paletteId');
+          assert(migrated.wallpaperEnabled === true && migrated.wallpaperOpacity === 90, 'Should preserve wallpaper');
+          assert(migrated.conversationTransparency === 100, 'Should set v2 conversationTransparency default');
+          assert(migrated.glassEnabled === true, 'Should activate v2 glassEnabled');
+
+          await GCT.settingsStorage.saveSettings(Object.assign({}, migrated, {
+            conversationTransparency: 20,
+            sidebarTransparency: 10,
+            glassBlur: 22
+          }));
+          const afterResetUi = await GCT.settingsStorage.resetUiAppearance();
+          assert(afterResetUi.conversationTransparency === 100, 'resetUiAppearance should restore conversationTransparency');
+          assert(afterResetUi.sidebarTransparency === 58, 'resetUiAppearance should restore sidebarTransparency');
+          assert(afterResetUi.paletteId === 'violet' && afterResetUi.wallpaperEnabled === true, 'resetUiAppearance must preserve palette & wallpaper');
+        });
+
+        await testCase('2. All 19 presets WCAG contrast in Light & Dark modes', async () => {
+          assert(GCT.PALETTES.length >= 16, 'Must have at least 16 presets');
+          for (const preset of GCT.PALETTES) {
+            for (const mode of ['light', 'dark']) {
+              const p = GCT.generateSemanticPalette(preset.seedHex, mode, preset);
+              const cText = GCT.colorUtils.getContrastRatio(p.textPrimary, p.surface);
+              const cSec = GCT.colorUtils.getContrastRatio(p.textSecondary, p.surface);
+              const cBtn = GCT.colorUtils.getContrastRatio(p.btnText, p.btnBg);
+              assert(cText >= 7.0, `${preset.id} (${mode}) textPrimary contrast < 7.0`);
+              assert(cSec >= 4.5, `${preset.id} (${mode}) textSecondary contrast < 4.5`);
+              assert(cBtn >= 4.5, `${preset.id} (${mode}) btnText contrast < 4.5`);
+            }
+          }
+        });
+
+        await testCase('3. IndexedDB persistence, large image downscale & invalid file rejection', async () => {
+          const badFile = new File(['hello'], 'notes.txt', { type: 'text/plain' });
+          assert(!GCT.wallpaperStorage.validateImageFile(badFile).valid, 'Text file must be rejected');
+
+          const bigCanvas = document.createElement('canvas');
+          bigCanvas.width = 2800;
+          bigCanvas.height = 1600;
+          const ctx = bigCanvas.getContext('2d');
+          ctx.fillStyle = '#1e3a8a';
+          ctx.fillRect(0, 0, 2800, 1600);
+          const dUrl = bigCanvas.toDataURL('image/png');
+          const bigBlob = GCT.wallpaperStorage.base64ToBlob(dUrl.slice(dUrl.indexOf(',') + 1), 'image/png');
+          const bigFile = new File([bigBlob], 'anime-wall.png', { type: 'image/png' });
+
+          const optimized = await GCT.wallpaperStorage.optimizeImageFile(bigFile);
+          assert(optimized.meta.width <= 2560 && optimized.meta.height <= 2560, 'Should downscale >2560px image');
+
+          await GCT.wallpaperStorage.saveWallpaperRecord(optimized);
+          const fetched = await GCT.wallpaperStorage.getWallpaperRecord();
+          assert(fetched && fetched.blob && fetched.meta.name === 'anime-wall.png', 'IndexedDB must persist wallpaper');
+
+          const b64 = await GCT.wallpaperStorage.blobToBase64(fetched.blob);
+          const settings = await GCT.settingsStorage.saveSettings({
+            mode: 'light',
+            paletteId: 'blue',
+            wallpaperEnabled: true,
+            wallpaperMeta: optimized.meta,
+            wallpaperRevision: 1
+          });
+          GCT.themeEngine.applyTheme(settings);
+          await GCT.wallpaperEngine.setWallpaperFromBase64(b64, fetched.blob.type, 1);
+          GCT.wallpaperEngine.applyWallpaperSettings(settings);
+          GCT.domObserver.start();
+          await new Promise((r) => setTimeout(r, 60));
+        });
+
+        await testCase('4. Main content transparency, zero double boxes & ancestor shell clearing', async () => {
+          const respContainer = document.querySelector('model-response .response-container');
+          const respBg = parseRgba(getComputedStyle(respContainer).backgroundColor);
+          assert(respBg && respBg.a === 0, `model-response .response-container must be transparent, got ${getComputedStyle(respContainer).backgroundColor}`);
+          assert(getComputedStyle(respContainer).borderTopWidth === '0px', 'model-response must have no border');
+
+          const deepShell = document.getElementById('deep-shell');
+          assert(deepShell.getAttribute('data-gct-transparent-shell') === '1', 'Ancestor walker must clear deep opaque shell');
+          const deepBg = parseRgba(getComputedStyle(deepShell).backgroundColor);
+          assert(deepBg && deepBg.a === 0, 'Deep shell background must compute to alpha 0');
+
+          const inputGrad = document.querySelector('.input-gradient');
+          assert(getComputedStyle(inputGrad).backgroundImage === 'none', 'Bottom gradient fog must be stripped');
+
+          // User message: outer wrapper transparent & borderless, inner bubble translucent
+          const uqOuter = document.querySelector('user-query .query-content');
+          const uqOuterBg = parseRgba(getComputedStyle(uqOuter).backgroundColor);
+          assert(uqOuterBg && uqOuterBg.a === 0, 'user-query .query-content must be transparent (no double box)');
+          assert(getComputedStyle(uqOuter).borderTopWidth === '0px', 'user-query .query-content must be borderless');
+
+          const uqBubble = document.querySelector('user-query .user-query-bubble-with-background');
+          const uqBubbleBg = parseRgba(getComputedStyle(uqBubble).backgroundColor);
+          assert(uqBubbleBg && uqBubbleBg.a > 0 && uqBubbleBg.a < 0.85, `User bubble must be translucent, got a=${uqBubbleBg && uqBubbleBg.a}`);
+
+          // Prompt input: outer wrappers transparent & borderless, inner pill translucent
+          const inputOuter = document.querySelector('input-area-v2');
+          const inputOuterBg = parseRgba(getComputedStyle(inputOuter).backgroundColor);
+          assert(inputOuterBg && inputOuterBg.a === 0 && getComputedStyle(inputOuter).borderTopWidth === '0px', 'input-area-v2 outer wrapper must be transparent & borderless');
+
+          const inputCont = document.querySelector('.input-area-container');
+          const inputContBg = parseRgba(getComputedStyle(inputCont).backgroundColor);
+          assert(inputContBg && inputContBg.a === 0 && getComputedStyle(inputCont).borderTopWidth === '0px', '.input-area-container must be transparent & borderless');
+
+          const pill = document.querySelector('.text-input-field');
+          const pillBg = parseRgba(getComputedStyle(pill).backgroundColor);
+          assert(pillBg && pillBg.a > 0.1 && pillBg.a < 0.85, `Prompt pill must be translucent glass, got a=${pillBg && pillBg.a}`);
+        });
+
+        await testCase('5. Sidebar, floating popup menu, code block, table & text-shadow protection', async () => {
+          const sidenav = document.querySelector('bard-sidenav');
+          const sidenavBg = parseRgba(getComputedStyle(sidenav).backgroundColor);
+          assert(sidenavBg && sidenavBg.a > 0 && sidenavBg.a < 0.75, `Sidebar must be translucent, got a=${sidenavBg && sidenavBg.a}`);
+
+          const innerNav = document.querySelector('.sidenav-with-history-container');
+          const innerNavBg = parseRgba(getComputedStyle(innerNav).backgroundColor);
+          assert(innerNavBg && innerNavBg.a === 0, 'Inner sidebar wrapper must be transparent');
+
+          const menu = document.querySelector('.mat-mdc-menu-panel');
+          const menuBg = parseRgba(getComputedStyle(menu).backgroundColor);
+          assert(menuBg && menuBg.a >= 0.75 && menuBg.a <= 0.92, `Popup menu must be readable translucent, got a=${menuBg && menuBg.a}`);
+          assert(getComputedStyle(menu).textShadow === 'none', 'Popup menu must not inherit text-shadow');
+
+          const menuContent = document.querySelector('.mat-mdc-menu-content');
+          const menuContentBg = parseRgba(getComputedStyle(menuContent).backgroundColor);
+          assert(menuContentBg && menuContentBg.a === 0, 'Inner .mat-mdc-menu-content must be transparent (no inner white box)');
+
+          // Code block keeps cohesive background & pre inside is transparent
+          const codeCard = document.querySelector('code-block .code-block');
+          const codeCardBg = parseRgba(getComputedStyle(codeCard).backgroundColor);
+          assert(codeCardBg && codeCardBg.a >= 0.75, 'Code block must keep dedicated readable background');
+          const codePre = document.querySelector('code-block pre');
+          const codePreBg = parseRgba(getComputedStyle(codePre).backgroundColor);
+          assert(codePreBg && codePreBg.a === 0, 'pre inside code-block must be transparent so header & corners match');
+          assert(getComputedStyle(codePre).textShadow === 'none', 'Code block must have no text-shadow');
+
+          // Table keeps readable background
+          const tbl = document.querySelector('message-content table');
+          const tblBg = parseRgba(getComputedStyle(tbl).backgroundColor);
+          assert(tblBg && tblBg.a >= 0.75, 'Table must keep readable background');
+
+          // Prose has subtle text-shadow when textContrastEnabled=true
+          const prose = document.querySelector('message-content .markdown');
+          assert(getComputedStyle(prose).textShadow !== 'none', 'Prose should have subtle contrast text-shadow');
+        });
+
+        await testCase('6. Independent transparency sliders, Dark mode & interactive clickability/scroll', async () => {
+          const next = await GCT.settingsStorage.saveSettings({
+            mode: 'dark',
+            paletteId: 'violet',
+            conversationTransparency: 50,
+            sidebarTransparency: 20,
+            promptTransparency: 75,
+            glassBlur: 18,
+            textContrastEnabled: false
+          });
+          GCT.themeEngine.applyTheme(next);
+          GCT.wallpaperEngine.applyWallpaperSettings(next);
+
+          assert(document.documentElement.getAttribute('data-gct-mode') === 'dark', 'Dark mode should apply');
+          assert(document.documentElement.getAttribute('data-gct-conv-card') === 'on', 'Lowering conversationTransparency should enable card tint');
+          const respBg = parseRgba(getComputedStyle(document.querySelector('model-response .response-container')).backgroundColor);
+          assert(respBg && respBg.a > 0.3, 'Conversation card alpha should respond to conversationTransparency=50');
+          assert(getComputedStyle(document.querySelector('message-content .markdown')).textShadow === 'none', 'Disabling textContrastEnabled removes text-shadow');
+
+          // Hit-testing on interactive controls
+          for (const id of ['mock-prompt', 'mock-send', 'mock-model-dropdown', 'mock-copy']) {
+            const node = document.getElementById(id);
+            const r = node.getBoundingClientRect();
+            const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+            assert(hit === node || node.contains(hit), `Interactive element #${id} must remain clickable`);
+          }
+
+          const scroller = document.querySelector('infinite-scroller');
+          scroller.scrollTop = 100;
+          assert(scroller.scrollTop > 0, 'Conversation scroller must scroll normally');
+        });
+
+        await testCase('7. MutationObserver recovery & Wallpaper OFF clean revert', async () => {
+          document.getElementById('gct-wallpaper-root').remove();
+          document.documentElement.removeAttribute('data-gct-active');
+          await new Promise((r) => setTimeout(r, 60));
+
+          assert(Boolean(document.getElementById('gct-wallpaper-root')), 'Observer must re-attach wallpaper root');
+          assert(document.documentElement.getAttribute('data-gct-active') === 'true', 'Observer must restore data-gct-active');
+
+          await GCT.wallpaperStorage.deleteWallpaperRecord();
+          const offSettings = await GCT.settingsStorage.saveSettings({
+            wallpaperEnabled: false,
+            wallpaperMeta: null,
+            glassEnabled: false
+          });
+          GCT.themeEngine.applyTheme(offSettings);
+          GCT.wallpaperEngine.clearWallpaper();
+          GCT.wallpaperEngine.applyWallpaperSettings(offSettings);
+
+          assert(document.documentElement.getAttribute('data-gct-wallpaper') === 'off', 'Wallpaper should turn off');
+          assert(getComputedStyle(document.getElementById('gct-wallpaper-root')).display === 'none', 'Wallpaper root should hide');
+        });
+      } catch (outerErr) {
+        pageErrors.push('Outer: ' + (outerErr && outerErr.message ? outerErr.message : String(outerErr)));
+      } finally {
+        const summary = {
+          total: results.length,
+          passed: results.filter((r) => r.passed).length,
+          failed: results.filter((r) => !r.passed).length,
+          pageErrors,
+          results
+        };
+        document.getElementById('test-results-json').textContent = JSON.stringify(summary, null, 2);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+/* Gemini Custom Theme — Wallpaper Layer */
+
+#gct-wallpaper-root {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+  contain: strict;
+  user-select: none !important;
+  display: none !important;
+}
+
+html[data-gct-active="true"][data-gct-wallpaper="on"] #gct-wallpaper-root {
+  display: block !important;
+}
+
+#gct-wallpaper-image {
+  position: absolute !important;
+  /* Bleed outside viewport proportionally to blur radius to prevent soft edge halos */
+  inset: calc(var(--gct-wp-blur, 0px) * -2) !important;
+  background-repeat: no-repeat !important;
+  background-position: var(--gct-wp-position, center) !important;
+  background-size: var(--gct-wp-size, cover) !important;
+  background-image: none;
+  opacity: var(--gct-wp-opacity, 0.85) !important;
+  filter: blur(var(--gct-wp-blur, 0px)) brightness(var(--gct-wp-brightness, 1)) !important;
+  transition: opacity 180ms ease, filter 180ms ease;
+  pointer-events: none !important;
+  will-change: opacity, filter;
+}
+
+#gct-wallpaper-scrim {
+  position: absolute !important;
+  inset: 0 !important;
+  background: var(--gct-wp-scrim, transparent) !important;
+  pointer-events: none !important;
+  transition: background 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #gct-wallpaper-image,
+  #gct-wallpaper-scrim {
+    transition: none !important;
+  }
+}

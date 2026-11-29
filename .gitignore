@@ -1,0 +1,22 @@
+# OS & Explorer junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Editors
+.vscode/
+.idea/
+
+# Extension packaging / local keys
+*.pem
+*.crx
+*.zip
+
+# Local test artifacts & env files
+test-artifacts/
+.env
+.env.*

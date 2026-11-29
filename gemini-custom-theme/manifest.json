@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Custom Theme",
+  "version": "1.0.0",
+  "description": "Tùy chỉnh hình nền, bảng màu, chế độ Sáng/Tối và hiệu ứng kính mờ cho Google Gemini hoàn toàn nội bộ trên trình duyệt.",
+  "permissions": [
+    "storage",
+    "sidePanel"
+  ],
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "32": "assets/icons/icon32.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Gemini Custom Theme — Cài đặt giao diện",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "32": "assets/icons/icon32.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "run_at": "document_start",
+      "css": [
+        "styles/wallpaper.css",
+        "styles/themes.css",
+        "styles/glass.css"
+      ],
+      "js": [
+        "shared/constants.js",
+        "shared/palettes.js",
+        "storage/settings-storage.js",
+        "content/theme-engine.js",
+        "content/wallpaper.js",
+        "content/dom-observer.js",
+        "content/content.js"
+      ]
+    }
+  ]
+}

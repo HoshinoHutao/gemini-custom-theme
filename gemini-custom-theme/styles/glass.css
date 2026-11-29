@@ -1,0 +1,44 @@
+/* Gemini Custom Theme — Targeted Glassmorphism Layer (Anime Glass UI) */
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  /* Minimal Floating Glass Prompt Input Pill (never double-applied to outer wrappers) */
+  html[data-gct-active="true"][data-gct-glass="on"] .text-input-field,
+  html[data-gct-active="true"][data-gct-glass="on"] input-area-v2:not(:has(.text-input-field)) {
+    -webkit-backdrop-filter: blur(var(--gct-glass-blur, 10px)) saturate(1.22);
+    backdrop-filter: blur(var(--gct-glass-blur, 10px)) saturate(1.22);
+  }
+
+  /* Seamless Translucent Sidebar */
+  html[data-gct-active="true"][data-gct-glass="on"] bard-sidenav,
+  html[data-gct-active="true"][data-gct-glass="on"] mat-sidenav,
+  html[data-gct-active="true"][data-gct-glass="on"] .mat-sidenav,
+  html[data-gct-active="true"][data-gct-glass="on"] .mat-drawer {
+    -webkit-backdrop-filter: blur(var(--gct-glass-blur, 10px)) saturate(1.16);
+    backdrop-filter: blur(var(--gct-glass-blur, 10px)) saturate(1.16);
+  }
+
+  /* Soft User Message Bubble */
+  html[data-gct-active="true"][data-gct-glass="on"] user-query .user-query-bubble-with-background,
+  html[data-gct-active="true"][data-gct-glass="on"] user-query .user-query-bubble-container {
+    -webkit-backdrop-filter: blur(calc(var(--gct-glass-blur, 10px) * 0.7)) saturate(1.14);
+    backdrop-filter: blur(calc(var(--gct-glass-blur, 10px) * 0.7)) saturate(1.14);
+  }
+
+  /* Floating Popups & Menus */
+  html[data-gct-active="true"][data-gct-glass="on"][data-gct-wallpaper="on"] .cdk-overlay-pane .mat-mdc-menu-panel,
+  html[data-gct-active="true"][data-gct-glass="on"][data-gct-wallpaper="on"] .cdk-overlay-pane .mat-mdc-dialog-surface,
+  html[data-gct-active="true"][data-gct-glass="on"][data-gct-wallpaper="on"] .cdk-overlay-pane .mat-mdc-select-panel,
+  html[data-gct-active="true"][data-gct-glass="on"][data-gct-wallpaper="on"] .cdk-overlay-pane [role="menu"],
+  html[data-gct-active="true"][data-gct-glass="on"][data-gct-wallpaper="on"] .cdk-overlay-pane [role="dialog"],
+  html[data-gct-active="true"][data-gct-glass="on"][data-gct-wallpaper="on"] .cdk-overlay-pane [role="listbox"] {
+    -webkit-backdrop-filter: blur(16px) saturate(1.22);
+    backdrop-filter: blur(16px) saturate(1.22);
+  }
+
+  /* Optional Conversation Card Tint ONLY when user lowers Conversation Transparency (< 98%) */
+  html[data-gct-active="true"][data-gct-glass="on"][data-gct-wallpaper="on"][data-gct-conv-card="on"] model-response .response-container {
+    -webkit-backdrop-filter: blur(calc(var(--gct-glass-blur, 10px) * 0.65)) saturate(1.12);
+    backdrop-filter: blur(calc(var(--gct-glass-blur, 10px) * 0.65)) saturate(1.12);
+    padding: 12px 16px;
+  }
+}

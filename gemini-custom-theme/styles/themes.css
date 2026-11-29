@@ -1,0 +1,501 @@
+/* Gemini Custom Theme — Semantic Theme Engine & Transparent Anime Glass UI */
+
+html[data-gct-active="true"][data-gct-mode="light"] {
+  color-scheme: light;
+}
+
+html[data-gct-active="true"][data-gct-mode="dark"] {
+  color-scheme: dark;
+}
+
+html[data-gct-active="true"] {
+  background-color: var(--gct-bg) !important;
+  color: var(--gct-text-primary);
+
+  /* Gemini / Bard / Material 3 CSS Variable Overrides (non-wallpaper defaults) */
+  --gem-sys-color--surface: var(--gct-bg);
+  --gem-sys-color--surface-dim: var(--gct-surface);
+  --gem-sys-color--surface-bright: var(--gct-surface-elevated);
+  --gem-sys-color--surface-container: var(--gct-surface);
+  --gem-sys-color--surface-container-low: var(--gct-surface);
+  --gem-sys-color--surface-container-high: var(--gct-surface-container);
+  --gem-sys-color--surface-container-highest: var(--gct-surface-elevated);
+  --gem-sys-color--on-surface: var(--gct-text-primary);
+  --gem-sys-color--on-surface-variant: var(--gct-text-secondary);
+  --gem-sys-color--primary: var(--gct-primary);
+  --gem-sys-color--on-primary: var(--gct-btn-text);
+  --gem-sys-color--primary-container: var(--gct-primary-container);
+  --gem-sys-color--on-primary-container: var(--gct-on-primary-container);
+  --gem-sys-color--secondary: var(--gct-secondary);
+  --gem-sys-color--outline: var(--gct-border-strong);
+  --gem-sys-color--outline-variant: var(--gct-border);
+
+  --bard-color-main-background: var(--gct-bg);
+  --bard-color-surface: var(--gct-surface);
+  --bard-color-surface-container: var(--gct-surface-container);
+  --bard-color-on-surface: var(--gct-text-primary);
+  --bard-color-on-surface-variant: var(--gct-text-secondary);
+  --bard-color-primary: var(--gct-primary);
+  --bard-color-user-query-bg: var(--gct-user-msg-bg);
+  --bard-color-input-bg: var(--gct-input-bg);
+  --bard-color-border: var(--gct-border);
+
+  --gm3-sys-color-background: var(--gct-bg);
+  --gm3-sys-color-surface: var(--gct-surface);
+  --gm3-sys-color-surface-container: var(--gct-surface-container);
+  --gm3-sys-color-surface-container-high: var(--gct-surface-elevated);
+  --gm3-sys-color-on-surface: var(--gct-text-primary);
+  --gm3-sys-color-on-surface-variant: var(--gct-text-secondary);
+  --gm3-sys-color-primary: var(--gct-primary);
+  --gm3-sys-color-on-primary: var(--gct-btn-text);
+  --gm3-sys-color-primary-container: var(--gct-primary-container);
+  --gm3-sys-color-on-primary-container: var(--gct-on-primary-container);
+  --gm3-sys-color-outline: var(--gct-border-strong);
+  --gm3-sys-color-outline-variant: var(--gct-border);
+
+  --mat-sys-surface: var(--gct-surface);
+  --mat-sys-surface-container: var(--gct-surface-container);
+  --mat-sys-on-surface: var(--gct-text-primary);
+  --mat-sys-on-surface-variant: var(--gct-text-secondary);
+  --mat-sys-primary: var(--gct-primary);
+  --mat-sys-on-primary: var(--gct-btn-text);
+  --mat-sidenav-container-background-color: transparent;
+  --mat-sidenav-content-background-color: transparent;
+  --mat-sidenav-container-text-color: var(--gct-text-primary);
+}
+
+/* ==========================================================================
+   1. WALLPAPER OFF MODE — Clean Solid Palette Theme
+   ========================================================================== */
+
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) body,
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) chat-app,
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) bard-app,
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) main,
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) .mat-sidenav-container,
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) .mat-sidenav-content,
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) chat-window {
+  background-color: var(--gct-bg) !important;
+  color: var(--gct-text-primary);
+}
+
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) bard-sidenav,
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) mat-sidenav,
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) .mat-sidenav,
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) side-navigation-content,
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) [data-test-id="side-nav"] {
+  background-color: var(--gct-surface) !important;
+  color: var(--gct-text-primary) !important;
+  border-color: var(--gct-border) !important;
+}
+
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) .text-input-field,
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) input-area-v2:not(:has(.text-input-field)) {
+  background-color: var(--gct-input-bg) !important;
+  color: var(--gct-text-primary) !important;
+  border-color: var(--gct-border) !important;
+}
+
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) user-query .user-query-bubble-with-background,
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) user-query .user-query-bubble-container {
+  background-color: var(--gct-user-msg-bg) !important;
+  color: var(--gct-text-primary) !important;
+}
+
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) .cdk-overlay-pane .mat-mdc-menu-panel,
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) .cdk-overlay-pane .mat-mdc-dialog-surface,
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) .cdk-overlay-pane .mat-mdc-select-panel,
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) .cdk-overlay-pane [role="menu"],
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) .cdk-overlay-pane [role="dialog"],
+html[data-gct-active="true"]:not([data-gct-wallpaper="on"]) .cdk-overlay-pane [role="listbox"] {
+  background-color: var(--gct-surface-elevated) !important;
+  color: var(--gct-text-primary) !important;
+  border: 1px solid var(--gct-border-strong) !important;
+}
+
+/* ==========================================================================
+   2. WALLPAPER ON MODE — Transparent Anime Glass UI
+   ========================================================================== */
+
+/* Release page-level Gemini surface tokens so intermediate components don't paint white slabs */
+html[data-gct-active="true"][data-gct-wallpaper="on"] {
+  --gem-sys-color--surface: transparent;
+  --gem-sys-color--surface-dim: transparent;
+  --gem-sys-color--surface-container: transparent;
+  --gem-sys-color--surface-container-low: transparent;
+  --bard-color-main-background: transparent;
+  --bard-color-surface: transparent;
+  --gm3-sys-color-background: transparent;
+  --gm3-sys-color-surface: transparent;
+  --mat-sys-surface: transparent;
+  --mat-app-background-color: transparent;
+  --mat-sidenav-container-background-color: transparent;
+  --mat-sidenav-content-background-color: transparent;
+}
+
+/* Main Content & Conversation Shells — True Transparency & Zero Box Borders */
+html[data-gct-active="true"][data-gct-wallpaper="on"] body,
+html[data-gct-active="true"][data-gct-wallpaper="on"] app-root,
+html[data-gct-active="true"][data-gct-wallpaper="on"] chat-app,
+html[data-gct-active="true"][data-gct-wallpaper="on"] bard-app,
+html[data-gct-active="true"][data-gct-wallpaper="on"] main,
+html[data-gct-active="true"][data-gct-wallpaper="on"] [role="main"],
+html[data-gct-active="true"][data-gct-wallpaper="on"] bard-sidenav-container,
+html[data-gct-active="true"][data-gct-wallpaper="on"] mat-sidenav-container,
+html[data-gct-active="true"][data-gct-wallpaper="on"] mat-sidenav-content,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .mat-sidenav-container,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .mat-sidenav-content,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .mat-drawer-container,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .mat-drawer-content,
+html[data-gct-active="true"][data-gct-wallpaper="on"] chat-window,
+html[data-gct-active="true"][data-gct-wallpaper="on"] chat-window-content,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .chat-window,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .chat-container,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .conversation-container,
+html[data-gct-active="true"][data-gct-wallpaper="on"] conversation-container,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .chat-history,
+html[data-gct-active="true"][data-gct-wallpaper="on"] infinite-scroller,
+html[data-gct-active="true"][data-gct-wallpaper="on"] bottom-container,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .bottom-container,
+html[data-gct-active="true"][data-gct-wallpaper="on"] input-container,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .input-container,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .input-area-wrapper,
+html[data-gct-active="true"][data-gct-wallpaper="on"] hallucination-disclaimer,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .hallucination-disclaimer,
+html[data-gct-active="true"][data-gct-wallpaper="on"] [data-gct-transparent-shell="1"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove Gemini's bottom gradient fog / fade masks that obscure wallpaper */
+html[data-gct-active="true"][data-gct-wallpaper="on"] input-container::before,
+html[data-gct-active="true"][data-gct-wallpaper="on"] input-container::after,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .input-container::before,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .input-container::after,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .input-gradient,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .bottom-gradient,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .gradient-container,
+html[data-gct-active="true"][data-gct-wallpaper="on"] chat-window::after,
+html[data-gct-active="true"][data-gct-wallpaper="on"] infinite-scroller::after {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Top header bar blends seamlessly */
+html[data-gct-active="true"][data-gct-wallpaper="on"] top-bar-actions,
+html[data-gct-active="true"][data-gct-wallpaper="on"] header,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .top-bar-container {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--gct-text-primary);
+}
+
+/* Model Response — No Full-Width White Box; User Controls Conversation Transparency */
+html[data-gct-active="true"][data-gct-wallpaper="on"] model-response,
+html[data-gct-active="true"][data-gct-wallpaper="on"] model-response .presented-response-container,
+html[data-gct-active="true"][data-gct-wallpaper="on"] model-response .response-container-content,
+html[data-gct-active="true"][data-gct-wallpaper="on"] [data-test-id="model-response"],
+html[data-gct-active="true"][data-gct-wallpaper="on"] message-content,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .markdown,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .model-response-text {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-gct-active="true"][data-gct-wallpaper="on"] model-response .response-container {
+  background-color: rgba(var(--gct-glass-surface-rgb), var(--gct-conv-alpha, 0)) !important;
+  color: var(--gct-text-primary) !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 18px;
+}
+
+/* Direct Text Readability over Wallpaper (subtle halo only on prose) */
+html[data-gct-active="true"][data-gct-wallpaper="on"][data-gct-contrast="on"] message-content,
+html[data-gct-active="true"][data-gct-wallpaper="on"][data-gct-contrast="on"] .markdown,
+html[data-gct-active="true"][data-gct-wallpaper="on"][data-gct-contrast="on"] .model-response-text,
+html[data-gct-active="true"][data-gct-wallpaper="on"][data-gct-contrast="on"] hallucination-disclaimer,
+html[data-gct-active="true"][data-gct-wallpaper="on"][data-gct-contrast="on"] .greeting-container {
+  text-shadow: var(--gct-text-shadow, none);
+}
+
+/* User Message — Single Soft Translucent Pill, No Outer Wrapper Box */
+html[data-gct-active="true"][data-gct-wallpaper="on"] user-query,
+html[data-gct-active="true"][data-gct-wallpaper="on"] user-query .query-content,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .user-query-container,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .user-query-container .query-text,
+html[data-gct-active="true"][data-gct-wallpaper="on"] [data-test-id="user-query"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-gct-active="true"][data-gct-wallpaper="on"] user-query .user-query-bubble-with-background,
+html[data-gct-active="true"][data-gct-wallpaper="on"] user-query .user-query-bubble-container {
+  background-color: rgba(var(--gct-user-msg-rgb), var(--gct-user-bubble-alpha, 0.46)) !important;
+  color: var(--gct-text-primary) !important;
+  border: 1px solid rgba(var(--gct-border-rgb), 0.16) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Minimal Floating Glass Prompt Input — Single Pill, No Outer Double-Box */
+html[data-gct-active="true"][data-gct-wallpaper="on"] input-area-v2,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .input-area-container,
+html[data-gct-active="true"][data-gct-wallpaper="on"] [data-test-id="input-area"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+html[data-gct-active="true"][data-gct-wallpaper="on"] .text-input-field,
+html[data-gct-active="true"][data-gct-wallpaper="on"] input-area-v2:not(:has(.text-input-field)) {
+  background-color: rgba(var(--gct-glass-input-rgb), var(--gct-prompt-alpha, 0.52)) !important;
+  color: var(--gct-text-primary) !important;
+  border: 1px solid rgba(var(--gct-border-rgb), 0.22) !important;
+  border-radius: 28px !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.10) !important;
+  outline: none !important;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+html[data-gct-active="true"][data-gct-wallpaper="on"] .text-input-field:hover,
+html[data-gct-active="true"][data-gct-wallpaper="on"] input-area-v2:not(:has(.text-input-field)):hover {
+  border-color: rgba(var(--gct-primary-rgb), 0.36) !important;
+}
+
+html[data-gct-active="true"][data-gct-wallpaper="on"] .text-input-field:focus-within,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .text-input-field:has(:focus-visible),
+html[data-gct-active="true"][data-gct-wallpaper="on"] input-area-v2:not(:has(.text-input-field)):focus-within {
+  border-color: rgba(var(--gct-primary-rgb), 0.62) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.14), 0 0 0 2px rgba(var(--gct-primary-rgb), 0.22) !important;
+}
+
+/* Remove redundant inner outlines inside the prompt pill while keeping button focus-visible */
+html[data-gct-active="true"][data-gct-wallpaper="on"] .text-input-field rich-textarea,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .text-input-field .ql-editor,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .text-input-field textarea,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .text-input-field .mdc-notched-outline__leading,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .text-input-field .mdc-notched-outline__notch,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .text-input-field .mdc-notched-outline__trailing {
+  background: transparent !important;
+  border-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+html[data-gct-active="true"][data-gct-wallpaper="on"] .text-input-field button:focus-visible,
+html[data-gct-active="true"][data-gct-wallpaper="on"] input-area-v2 button:focus-visible {
+  outline: 2px solid var(--gct-primary) !important;
+  outline-offset: 2px !important;
+}
+
+/* Seamless Translucent Sidebar */
+html[data-gct-active="true"][data-gct-wallpaper="on"] bard-sidenav,
+html[data-gct-active="true"][data-gct-wallpaper="on"] mat-sidenav,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .mat-sidenav,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .mat-drawer {
+  background-color: rgba(var(--gct-glass-sidebar-rgb), var(--gct-sidebar-alpha, 0.42)) !important;
+  color: var(--gct-text-primary) !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+  border-right: 1px solid rgba(var(--gct-border-rgb), 0.16) !important;
+  box-shadow: none !important;
+}
+
+html[data-gct-active="true"][data-gct-wallpaper="on"] bard-sidenav side-navigation-content,
+html[data-gct-active="true"][data-gct-wallpaper="on"] bard-sidenav side-navigation-v2,
+html[data-gct-active="true"][data-gct-wallpaper="on"] bard-sidenav .sidenav-with-history-container,
+html[data-gct-active="true"][data-gct-wallpaper="on"] bard-sidenav conversations-list,
+html[data-gct-active="true"][data-gct-wallpaper="on"] bard-sidenav .conversations-container,
+html[data-gct-active="true"][data-gct-wallpaper="on"] bard-sidenav bot-list,
+html[data-gct-active="true"][data-gct-wallpaper="on"] bard-sidenav mat-nav-list,
+html[data-gct-active="true"][data-gct-wallpaper="on"] bard-sidenav [data-test-id="side-nav"],
+html[data-gct-active="true"][data-gct-wallpaper="on"] mat-sidenav side-navigation-content,
+html[data-gct-active="true"][data-gct-wallpaper="on"] mat-sidenav .sidenav-with-history-container {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-gct-active="true"][data-gct-wallpaper="on"] bard-sidenav .conversation,
+html[data-gct-active="true"][data-gct-wallpaper="on"] bard-sidenav .side-nav-entry-button,
+html[data-gct-active="true"][data-gct-wallpaper="on"] bard-sidenav a[mat-list-item],
+html[data-gct-active="true"][data-gct-wallpaper="on"] bard-sidenav button[mat-list-item] {
+  border: none !important;
+  border-radius: 12px;
+  transition: background-color 150ms ease;
+}
+
+html[data-gct-active="true"][data-gct-wallpaper="on"] bard-sidenav .conversation:hover,
+html[data-gct-active="true"][data-gct-wallpaper="on"] bard-sidenav .side-nav-entry-button:hover {
+  background-color: rgba(var(--gct-primary-rgb), 0.10) !important;
+}
+
+/* Translucent Floating Popups, Menus & Dialogs (Readable, Soft Shadow, No Harsh Box Border) */
+html[data-gct-active="true"][data-gct-wallpaper="on"] .cdk-overlay-pane .mat-mdc-menu-panel,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .cdk-overlay-pane .mat-mdc-dialog-surface,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .cdk-overlay-pane .mat-mdc-select-panel,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .cdk-overlay-pane [role="menu"],
+html[data-gct-active="true"][data-gct-wallpaper="on"] .cdk-overlay-pane [role="dialog"],
+html[data-gct-active="true"][data-gct-wallpaper="on"] .cdk-overlay-pane [role="listbox"] {
+  background-color: rgba(var(--gct-popup-rgb), var(--gct-popup-alpha, 0.85)) !important;
+  color: var(--gct-text-primary) !important;
+  border: 1px solid rgba(var(--gct-border-rgb), 0.22) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18) !important;
+  text-shadow: none !important;
+}
+
+html[data-gct-active="true"][data-gct-wallpaper="on"] .cdk-overlay-pane .mat-mdc-menu-content,
+html[data-gct-active="true"][data-gct-wallpaper="on"] .cdk-overlay-pane .mat-mdc-dialog-container .mdc-dialog__surface {
+  background: transparent !important;
+}
+
+/* ==========================================================================
+   3. SHARED SEMANTIC TYPOGRAPHY, CODE BLOCKS, TABLES & CONTROLS
+   ========================================================================== */
+
+html[data-gct-active="true"] body {
+  color: var(--gct-text-primary);
+}
+
+html[data-gct-active="true"] rich-textarea,
+html[data-gct-active="true"] rich-textarea .ql-editor,
+html[data-gct-active="true"] textarea[aria-label],
+html[data-gct-active="true"] [contenteditable="true"] {
+  color: var(--gct-text-primary) !important;
+  caret-color: var(--gct-primary) !important;
+}
+
+html[data-gct-active="true"] rich-textarea .ql-editor.ql-blank::before,
+html[data-gct-active="true"] textarea::placeholder {
+  color: var(--gct-text-secondary) !important;
+}
+
+html[data-gct-active="true"] message-content,
+html[data-gct-active="true"] .markdown,
+html[data-gct-active="true"] .model-response-text {
+  color: var(--gct-text-primary) !important;
+}
+
+html[data-gct-active="true"] .markdown a,
+html[data-gct-active="true"] message-content a {
+  color: var(--gct-primary) !important;
+}
+
+/* Code Blocks — Dedicated High-Contrast Card with Cohesive Header & No Corner Clash */
+html[data-gct-active="true"] code-block,
+html[data-gct-active="true"] .code-block {
+  background-color: var(--gct-code-bg) !important;
+  color: var(--gct-code-text) !important;
+  border: 1px solid rgba(var(--gct-border-rgb), 0.26) !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  text-shadow: none !important;
+}
+
+html[data-gct-active="true"] code-block .code-block-decoration,
+html[data-gct-active="true"] .code-block .code-block-decoration,
+html[data-gct-active="true"] .code-block-header {
+  background-color: var(--gct-code-header-bg) !important;
+  color: var(--gct-code-text) !important;
+  border-bottom: 1px solid rgba(var(--gct-border-rgb), 0.20) !important;
+  text-shadow: none !important;
+}
+
+html[data-gct-active="true"] code-block pre,
+html[data-gct-active="true"] .code-block pre,
+html[data-gct-active="true"] .formatted-code-block-internal-container {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--gct-code-text) !important;
+  border: none !important;
+  text-shadow: none !important;
+}
+
+html[data-gct-active="true"] code-block code,
+html[data-gct-active="true"] .code-block code {
+  color: var(--gct-code-text) !important;
+  text-shadow: none !important;
+}
+
+html[data-gct-active="true"] pre:not(code-block pre):not(.code-block pre) {
+  background-color: var(--gct-code-bg) !important;
+  color: var(--gct-code-text) !important;
+  border: 1px solid rgba(var(--gct-border-rgb), 0.24) !important;
+  border-radius: 12px;
+  text-shadow: none !important;
+}
+
+html[data-gct-active="true"] :not(pre) > code {
+  background-color: var(--gct-inline-code-bg) !important;
+  color: var(--gct-text-primary) !important;
+  padding: 1px 6px;
+  border-radius: 6px;
+  text-shadow: none !important;
+}
+
+/* Tables — Protected Readability */
+html[data-gct-active="true"] message-content table,
+html[data-gct-active="true"] .markdown table,
+html[data-gct-active="true"] .table-container {
+  background-color: var(--gct-code-bg) !important;
+  color: var(--gct-text-primary) !important;
+  border: 1px solid rgba(var(--gct-border-rgb), 0.24) !important;
+  border-radius: 12px;
+  overflow: hidden;
+  text-shadow: none !important;
+}
+
+html[data-gct-active="true"] message-content th,
+html[data-gct-active="true"] .markdown th {
+  background-color: rgba(var(--gct-primary-rgb), 0.12) !important;
+  border-bottom: 1px solid rgba(var(--gct-border-rgb), 0.24) !important;
+}
+
+html[data-gct-active="true"] message-content td,
+html[data-gct-active="true"] .markdown td {
+  border-top: 1px solid rgba(var(--gct-border-rgb), 0.16) !important;
+}
+
+/* Send & Primary buttons */
+html[data-gct-active="true"] button.send-button,
+html[data-gct-active="true"] [data-test-id="send-button"],
+html[data-gct-active="true"] .send-button-container button:not([disabled]),
+html[data-gct-active="true"] .mat-mdc-unelevated-button.mat-primary,
+html[data-gct-active="true"] .mat-mdc-raised-button.mat-primary {
+  background-color: var(--gct-btn-bg) !important;
+  color: var(--gct-btn-text) !important;
+}
+
+html[data-gct-active="true"] button.send-button:hover:not([disabled]),
+html[data-gct-active="true"] [data-test-id="send-button"]:hover:not([disabled]) {
+  background-color: var(--gct-primary-hover) !important;
+}
+
+/* Selected items & active chips */
+html[data-gct-active="true"] .conversation.selected,
+html[data-gct-active="true"] [aria-selected="true"].conversation-items-container,
+html[data-gct-active="true"] .mat-mdc-chip-selected {
+  background-color: rgba(var(--gct-primary-rgb), 0.20) !important;
+  color: var(--gct-text-primary) !important;
+}
+
+/* Scrollbar polish */
+html[data-gct-active="true"] ::-webkit-scrollbar-thumb {
+  background-color: rgba(var(--gct-border-rgb), 0.45);
+  border-radius: 999px;
+}
